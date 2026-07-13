@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="An original interactive student timeline showing the history and evolution of artificial intelligence.">
+
+<title>The Neural Odyssey | Sai Rohith Portfolio</title>
+<style>
+:root{--bg:#07111f;--panel:rgba(11,28,48,.78);--text:#edf8ff;--muted:#a8bed2;--line:#56e0ff;--accent:#bf74ff;--warm:#ffcc70}
+*{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:
+radial-gradient(circle at 15% 10%,rgba(98,71,255,.24),transparent 28rem),
+radial-gradient(circle at 85% 20%,rgba(0,219,222,.17),transparent 25rem),var(--bg);
+color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-1;opacity:.45}
+a{color:#83ecff} .hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:5rem 1.2rem 3rem}
+.hero-inner{max-width:980px} .kicker,.eyebrow{text-transform:uppercase;letter-spacing:.22em;font-size:.78rem;color:#83ecff;font-weight:800}
+h1{font-size:clamp(3rem,9vw,7rem);line-height:.92;margin:.7rem 0 1.4rem;letter-spacing:-.055em}
+.gradient{background:linear-gradient(90deg,#7ff7ff,#c68cff,#ffd47e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:760px;margin:auto;color:var(--muted);font-size:clamp(1.05rem,2.1vw,1.35rem)}
+.scroll{display:inline-flex;margin-top:2rem;padding:.8rem 1.1rem;border:1px solid rgba(131,236,255,.35);border-radius:999px;text-decoration:none;background:rgba(255,255,255,.04)}
+.filters{position:sticky;top:0;z-index:10;display:flex;gap:.55rem;overflow:auto;padding:.8rem max(1rem,calc((100vw - 1050px)/2));backdrop-filter:blur(18px);background:rgba(7,17,31,.76);border-block:1px solid rgba(255,255,255,.08)}
+.filter{white-space:nowrap;border:1px solid rgba(255,255,255,.15);background:#0d2036;color:var(--muted);padding:.55rem .8rem;border-radius:999px;cursor:pointer}
+.filter.active,.filter:hover{color:#07111f;background:#83ecff;border-color:#83ecff}
+.timeline{width:min(1050px,calc(100% - 2rem));margin:4rem auto 7rem;position:relative}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(var(--line),var(--accent),var(--warm));box-shadow:0 0 24px var(--line)}
+.event{width:50%;position:relative;padding:0 3.5rem 4.2rem 0} .event:nth-child(even){margin-left:50%;padding:0 0 4.2rem 3.5rem}
+.node{position:absolute;right:-1.3rem;top:.35rem;width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;color:#06111f;font-weight:900;background:linear-gradient(135deg,#7ff7ff,#c68cff);box-shadow:0 0 0 8px rgba(127,247,255,.08),0 0 30px rgba(127,247,255,.6)}
+.event:nth-child(even) .node{left:-1.3rem;right:auto}
+.card{position:relative;padding:1.4rem;border:1px solid rgba(255,255,255,.13);border-radius:22px;background:var(--panel);box-shadow:0 18px 55px rgba(0,0,0,.3);backdrop-filter:blur(14px);transition:.35s transform,.35s border-color}
+.card:hover{transform:translateY(-7px);border-color:rgba(131,236,255,.65)} .card-top{display:flex;justify-content:space-between;gap:1rem;align-items:center}
+.year{font-size:1.45rem;font-weight:900;color:#83ecff} .era{font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:#d6b6ff}
+.card h3{font-size:1.35rem;line-height:1.2;margin:.65rem 0} .card p{color:var(--muted);margin:.4rem 0 1rem}
+.detail,.impact{font-size:.9rem;border-top:1px solid rgba(255,255,255,.08);padding-top:.65rem;margin-top:.65rem} .impact{color:#ffe0a3}
+.reveal{opacity:0;transform:translateY(35px)} .reveal.show{opacity:1;transform:none;transition:.75s cubic-bezier(.2,.8,.2,1)}
+.event.hidden{display:none} .sources{padding:6rem max(1rem,calc((100vw - 1100px)/2));background:rgba(3,10,20,.75);border-top:1px solid rgba(255,255,255,.1)}
+.sources h2{font-size:clamp(2rem,5vw,4rem);margin:.3rem 0 2rem} .source-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+.source-grid article,.disclosure{padding:1.4rem;border:1px solid rgba(255,255,255,.1);border-radius:20px;background:rgba(255,255,255,.04)}
+.sources li{margin:.8rem 0;color:var(--muted)} .disclosure{margin-top:1.2rem;border-left:4px solid #83ecff}
+footer{text-align:center;padding:2rem;color:var(--muted)}
+@media(max-width:760px){.timeline:before{left:1.3rem}.event,.event:nth-child(even){width:100%;margin:0;padding:0 0 2.5rem 4.2rem}.node,.event:nth-child(even) .node{left:0;right:auto}.source-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+.portfolio-bar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.75rem max(1rem,calc((100vw - 1100px)/2));background:rgba(4,12,23,.88);backdrop-filter:blur(18px);border-bottom:1px solid rgba(255,255,255,.1)}
+.portfolio-brand,.portfolio-links a{color:#edf8ff;text-decoration:none;font-weight:800}.portfolio-brand{display:flex;align-items:center;gap:.7rem}.portfolio-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#7ff7ff,#c68cff);color:#07111f}.portfolio-links{display:flex;gap:1rem}.portfolio-links a{color:#a8bed2;font-size:.9rem}.portfolio-links a:hover{color:#83ecff}
+.project-intro,.reflection-section{padding:5rem max(1rem,calc((100vw - 1100px)/2));border-top:1px solid rgba(255,255,255,.1)}
+.project-intro{background:rgba(3,10,20,.6)}.intro-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:2rem}.intro-panel,.reflection-card{padding:1.5rem;border:1px solid rgba(255,255,255,.12);border-radius:22px;background:rgba(255,255,255,.04)}
+.project-intro h2,.reflection-section h2{font-size:clamp(2rem,5vw,4rem);line-height:1.05;margin:.3rem 0 1rem}.project-intro p,.reflection-card p{color:#a8bed2}.project-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.project-tags span{padding:.35rem .6rem;border-radius:999px;border:1px solid rgba(131,236,255,.2);background:rgba(131,236,255,.08);color:#bff6ff;font-size:.82rem}.project-actions{display:grid;gap:.7rem;align-content:start}.project-actions a{display:block;padding:.85rem 1rem;border-radius:14px;text-decoration:none;font-weight:800;text-align:center;border:1px solid rgba(255,255,255,.14)}.project-actions a:first-child{background:#83ecff;color:#07111f}.reflection-section{background:linear-gradient(180deg,rgba(191,116,255,.06),rgba(3,10,20,.74))}.reflection-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.reflection-card{border-left:4px solid #bf74ff}.reflection-card h3{margin:.1rem 0 .6rem;font-size:1.18rem}.reflection-summary{margin-top:1rem;padding:1.25rem;border:1px solid rgba(131,236,255,.2);border-radius:18px;background:rgba(131,236,255,.055);color:#d7faff}.skip-link{position:absolute;left:-9999px}.skip-link:focus{left:1rem;top:1rem;z-index:99;background:white;color:#07111f;padding:.7rem 1rem;border-radius:10px}
+@media(max-width:760px){.portfolio-links{display:none}.intro-grid,.reflection-grid{grid-template-columns:1fr}}
+
+</style>
+</head>
+<body><a class="skip-link" href="#timeline">Skip to timeline</a><div class="portfolio-bar"><a class="portfolio-brand" href="index.html"><span class="portfolio-mark">SR</span><span>Sai Rohith Portfolio</span></a><div class="portfolio-links"><a href="index.html#work">Work</a><a href="#reflection">Reflection</a><a href="#sources">Sources</a><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></div></div>
+<canvas id="stars" aria-hidden="true"></canvas>
+<header class="hero">
+  <div class="hero-inner">
+    <p class="kicker">An interactive history of artificial intelligence</p>
+    <h1>The Neural <span class="gradient">Odyssey</span></h1>
+    <p class="lead">From Turing’s first question to multimodal systems, this timeline follows the cycles of imagination, disappointment, data, hardware, and renewed discovery that shaped modern AI.</p>
+    <a class="scroll" href="#timeline">Begin the journey ↓</a>
+  </div>
+</header>
+<section class="project-intro" id="overview"><div class="intro-grid"><div class="intro-panel"><p class="eyebrow">Featured Artifact 01 · AI and ML Timeline</p><h2>Why this artifact belongs in my professional portfolio.</h2><p>The Neural Odyssey is an audience-specific learning artifact designed for students, recruiters, educators, and nontechnical readers who want a clear view of how artificial intelligence developed. It combines researched historical milestones with responsive interface design, filtering, animation, and concise explanations of why each event matters.</p><div class="project-tags"><span>Research synthesis</span><span>Information design</span><span>HTML/CSS/JavaScript</span><span>Responsive design</span><span>Technical communication</span></div></div><div class="project-actions"><a href="#timeline">Explore timeline</a><a href="#reflection">Read embedded reflection</a><a href="index.html">Return to portfolio</a></div></div></section>
+<nav class="filters" aria-label="Filter timeline"><button class="filter active" data-filter="all">All eras</button><button class="filter" data-filter="AI Winter">AI Winter</button><button class="filter" data-filter="Cloud AI">Cloud AI</button><button class="filter" data-filter="Data">Data</button><button class="filter" data-filter="Deep Learning">Deep Learning</button><button class="filter" data-filter="Early Learning">Early Learning</button><button class="filter" data-filter="Expert Systems">Expert Systems</button><button class="filter" data-filter="Foundations">Foundations</button><button class="filter" data-filter="Generative AI">Generative AI</button><button class="filter" data-filter="Language">Language</button><button class="filter" data-filter="Large Language Models">Large Language Models</button><button class="filter" data-filter="Machine Victory">Machine Victory</button><button class="filter" data-filter="Multimodal AI">Multimodal AI</button><button class="filter" data-filter="Reinforcement Learning">Reinforcement Learning</button><button class="filter" data-filter="Robotics">Robotics</button><button class="filter" data-filter="Symbolic AI">Symbolic AI</button><button class="filter" data-filter="Transformers">Transformers</button></nav>
+<main class="timeline" id="timeline">
+    <article class="event reveal" data-era="Foundations">
+      <div class="node" aria-hidden="true">◇</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1950</span><span class="era">Foundations</span></div>
+        <h3>Turing Asks, “Can Machines Think?”</h3>
+        <p>Alan Turing published “Computing Machinery and Intelligence” and introduced the imitation game, later called the Turing Test. The paper gave researchers a practical way to discuss machine intelligence.</p>
+        <div class="detail"><b>Key contributors:</b> Alan Turing</div>
+        <div class="impact"><b>Why it matters:</b> Created an early framework for evaluating intelligent behavior.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Foundations">
+      <div class="node" aria-hidden="true">✦</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1956</span><span class="era">Foundations</span></div>
+        <h3>Artificial Intelligence Becomes a Field</h3>
+        <p>John McCarthy, Marvin Minsky, Claude Shannon, and Nathaniel Rochester organized the Dartmouth Summer Research Project. The proposal helped establish the term “artificial intelligence.”</p>
+        <div class="detail"><b>Key contributors:</b> McCarthy · Minsky · Shannon · Rochester</div>
+        <div class="impact"><b>Why it matters:</b> Brought researchers together around a shared field of study.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Early Learning">
+      <div class="node" aria-hidden="true">◎</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1958</span><span class="era">Early Learning</span></div>
+        <h3>The Perceptron Learns Patterns</h3>
+        <p>Frank Rosenblatt demonstrated the perceptron, an early trainable neural-network model. It showed that a machine could adjust internal weights from examples.</p>
+        <div class="detail"><b>Key contributors:</b> Frank Rosenblatt</div>
+        <div class="impact"><b>Why it matters:</b> Introduced a foundation for later neural-network learning.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Symbolic AI">
+      <div class="node" aria-hidden="true">⌁</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1966</span><span class="era">Symbolic AI</span></div>
+        <h3>ELIZA Simulates Conversation</h3>
+        <p>Joseph Weizenbaum created ELIZA, a program that matched text patterns to imitate a psychotherapist. Its simple rules still convinced some users that the computer understood them.</p>
+        <div class="detail"><b>Key contributors:</b> Joseph Weizenbaum · MIT</div>
+        <div class="impact"><b>Why it matters:</b> Raised early questions about language, trust, and human attachment to machines.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Robotics">
+      <div class="node" aria-hidden="true">▣</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1969</span><span class="era">Robotics</span></div>
+        <h3>Shakey Connects Reasoning and Action</h3>
+        <p>SRI’s Shakey robot combined perception, planning, and movement. It was an important step toward robots that could reason about their surroundings.</p>
+        <div class="detail"><b>Key contributors:</b> SRI International</div>
+        <div class="impact"><b>Why it matters:</b> Linked symbolic planning with real-world robotic behavior.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Expert Systems">
+      <div class="node" aria-hidden="true">✚</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1972</span><span class="era">Expert Systems</span></div>
+        <h3>MYCIN Applies Expert Knowledge</h3>
+        <p>Researchers at Stanford developed MYCIN to recommend antibiotics for bacterial infections. It used hand-written rules and demonstrated the value of specialized, narrow AI.</p>
+        <div class="detail"><b>Key contributors:</b> Stanford University</div>
+        <div class="impact"><b>Why it matters:</b> Showed how expert systems could support decisions in a focused domain.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="AI Winter">
+      <div class="node" aria-hidden="true">❄</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1974–1980</span><span class="era">AI Winter</span></div>
+        <h3>The First AI Winter</h3>
+        <p>Early promises exceeded the available computing power, data, and program capability. Funding declined when systems could not handle the complexity of real environments.</p>
+        <div class="detail"><b>Key contributors:</b> Research agencies and universities</div>
+        <div class="impact"><b>Why it matters:</b> Reduced investment and forced the field to reconsider unrealistic expectations.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Expert Systems">
+      <div class="node" aria-hidden="true">⚙</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1980–1986</span><span class="era">Expert Systems</span></div>
+        <h3>Expert Systems Enter Business</h3>
+        <p>Rule-based systems such as XCON helped companies configure products and preserve specialist knowledge. Commercial success brought AI back into corporate planning.</p>
+        <div class="detail"><b>Key contributors:</b> Digital Equipment Corporation · Carnegie Mellon</div>
+        <div class="impact"><b>Why it matters:</b> Moved AI from laboratories into practical business operations.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="AI Winter">
+      <div class="node" aria-hidden="true">❄</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1987–1993</span><span class="era">AI Winter</span></div>
+        <h3>The Second AI Winter</h3>
+        <p>Expert systems were expensive to maintain, specialized hardware lost value, and many projects failed to meet expectations. Investment and public confidence fell again.</p>
+        <div class="detail"><b>Key contributors:</b> AI vendors · corporate adopters</div>
+        <div class="impact"><b>Why it matters:</b> Encouraged researchers to seek data-driven methods that could improve with experience.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Machine Victory">
+      <div class="node" aria-hidden="true">♞</div>
+      <div class="card">
+        <div class="card-top"><span class="year">1997</span><span class="era">Machine Victory</span></div>
+        <h3>Deep Blue Defeats Kasparov</h3>
+        <p>IBM’s Deep Blue defeated world chess champion Garry Kasparov in a six-game match. Massive parallel computing and carefully designed search demonstrated machine strength in a complex task.</p>
+        <div class="detail"><b>Key contributors:</b> IBM · Garry Kasparov</div>
+        <div class="impact"><b>Why it matters:</b> Made AI achievement visible to a worldwide audience.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Deep Learning">
+      <div class="node" aria-hidden="true">⬡</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2006</span><span class="era">Deep Learning</span></div>
+        <h3>Deep Learning Returns</h3>
+        <p>Geoffrey Hinton and collaborators showed improved methods for training multilayer neural networks. Larger datasets and faster processors made connectionist approaches practical again.</p>
+        <div class="detail"><b>Key contributors:</b> Geoffrey Hinton and collaborators</div>
+        <div class="impact"><b>Why it matters:</b> Renewed interest in neural networks after years of limited progress.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Data">
+      <div class="node" aria-hidden="true">▦</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2009</span><span class="era">Data</span></div>
+        <h3>ImageNet Creates a Data Foundation</h3>
+        <p>Fei-Fei Li and collaborators built ImageNet, a large labeled image database and benchmark. It gave computer-vision researchers a common way to train and compare models.</p>
+        <div class="detail"><b>Key contributors:</b> Fei-Fei Li · Princeton · Stanford</div>
+        <div class="impact"><b>Why it matters:</b> Demonstrated how large, organized datasets could accelerate model improvement.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Language">
+      <div class="node" aria-hidden="true">?</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2011</span><span class="era">Language</span></div>
+        <h3>Watson Wins Jeopardy!</h3>
+        <p>IBM Watson defeated champion players on Jeopardy! by combining natural-language processing, information retrieval, ranking, and large-scale computing.</p>
+        <div class="detail"><b>Key contributors:</b> IBM Research</div>
+        <div class="impact"><b>Why it matters:</b> Showed that machines could process clues, ambiguity, and broad knowledge under time pressure.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Deep Learning">
+      <div class="node" aria-hidden="true">◉</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2012</span><span class="era">Deep Learning</span></div>
+        <h3>AlexNet Changes Computer Vision</h3>
+        <p>Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton used GPUs to train a deep convolutional network that won the ImageNet competition by a large margin.</p>
+        <div class="detail"><b>Key contributors:</b> Krizhevsky · Sutskever · Hinton · NVIDIA GPUs</div>
+        <div class="impact"><b>Why it matters:</b> Proved that deep networks, big data, and GPUs could outperform traditional vision methods.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Generative AI">
+      <div class="node" aria-hidden="true">∞</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2014</span><span class="era">Generative AI</span></div>
+        <h3>GANs Learn to Generate</h3>
+        <p>Ian Goodfellow and colleagues introduced generative adversarial networks. A generator and discriminator trained against each other to produce increasingly realistic outputs.</p>
+        <div class="detail"><b>Key contributors:</b> Ian Goodfellow and collaborators</div>
+        <div class="impact"><b>Why it matters:</b> Opened a major path for synthetic images and generative modeling.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Cloud AI">
+      <div class="node" aria-hidden="true">☁</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2015</span><span class="era">Cloud AI</span></div>
+        <h3>Cloud Platforms Expand AI Access</h3>
+        <p>Amazon Web Services, Microsoft Azure, and Google Cloud expanded access to scalable storage, GPUs, machine-learning tools, and hosted APIs.</p>
+        <div class="detail"><b>Key contributors:</b> AWS · Microsoft · Google</div>
+        <div class="impact"><b>Why it matters:</b> Allowed students, startups, and enterprises to build AI without owning a supercomputer.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Reinforcement Learning">
+      <div class="node" aria-hidden="true">●</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2016</span><span class="era">Reinforcement Learning</span></div>
+        <h3>AlphaGo Defeats Lee Sedol</h3>
+        <p>DeepMind’s AlphaGo won four of five games against Go champion Lee Sedol. It combined deep neural networks, search, and reinforcement learning.</p>
+        <div class="detail"><b>Key contributors:</b> Google DeepMind · Lee Sedol</div>
+        <div class="impact"><b>Why it matters:</b> Demonstrated learning and planning in a problem once considered far beyond computers.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Transformers">
+      <div class="node" aria-hidden="true">↯</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2017</span><span class="era">Transformers</span></div>
+        <h3>Attention Is All You Need</h3>
+        <p>Google researchers introduced the Transformer architecture. Its attention mechanism enabled parallel training and became the foundation for modern large language models.</p>
+        <div class="detail"><b>Key contributors:</b> Vaswani and collaborators · Google</div>
+        <div class="impact"><b>Why it matters:</b> Changed natural-language processing and later influenced vision, audio, and multimodal AI.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Large Language Models">
+      <div class="node" aria-hidden="true">▤</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2020</span><span class="era">Large Language Models</span></div>
+        <h3>GPT-3 Demonstrates Scale</h3>
+        <p>OpenAI released GPT-3, a 175-billion-parameter language model that could perform many tasks from instructions and examples without task-specific retraining.</p>
+        <div class="detail"><b>Key contributors:</b> OpenAI</div>
+        <div class="impact"><b>Why it matters:</b> Popularized few-shot prompting and showed how model scale could produce broad language capability.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Generative AI">
+      <div class="node" aria-hidden="true">✧</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2022</span><span class="era">Generative AI</span></div>
+        <h3>ChatGPT Brings AI to the Public</h3>
+        <p>OpenAI launched ChatGPT as a conversational interface. Generative AI rapidly entered education, software development, business, and creative work.</p>
+        <div class="detail"><b>Key contributors:</b> OpenAI · Microsoft</div>
+        <div class="impact"><b>Why it matters:</b> Turned large language models into a widely used everyday technology.</div>
+      </div>
+    </article>
+
+    <article class="event reveal" data-era="Multimodal AI">
+      <div class="node" aria-hidden="true">◈</div>
+      <div class="card">
+        <div class="card-top"><span class="year">2023–Present</span><span class="era">Multimodal AI</span></div>
+        <h3>Models Become Multimodal</h3>
+        <p>Leading systems began working across text, images, audio, and video. OpenAI, Google, Anthropic, Meta, Microsoft, NVIDIA, and cloud providers competed to improve capability and deployment.</p>
+        <div class="detail"><b>Key contributors:</b> OpenAI · Google · Anthropic · Meta · Microsoft · NVIDIA</div>
+        <div class="impact"><b>Why it matters:</b> Expanded AI from prediction toward content creation, assistants, coding, science, and industry workflows.</div>
+      </div>
+    </article></main>
+
+<section class="reflection-section" id="reflection"><p class="eyebrow">Embedded artifact reflection</p><h2>Reflection on The Neural Odyssey</h2><div class="reflection-grid"><article class="reflection-card"><h3>Why I selected this artifact</h3><p>I selected the AI and ML timeline because it demonstrates several professional abilities in one product. It shows that I can research a broad technical subject, identify the milestones that matter, organize them into a logical narrative, and present the information through an interface that is easier to explore than a long list of dates. This is valuable evidence for an audience evaluating my communication, web-development, and AI-literacy skills.</p></article><article class="reflection-card"><h3>Audience and purpose</h3><p>The primary audience is a mixed group of students, educators, hiring professionals, and technology learners. Some readers may know AI terminology, while others may only recognize major systems such as ChatGPT. I therefore used short descriptions, contributor information, and a “why it matters” statement for every milestone. The filter controls also let users focus on an era such as deep learning, generative AI, robotics, or AI winters.</p></article><article class="reflection-card"><h3>Process and skills demonstrated</h3><p>I first reviewed the assigned resources and additional milestone references. I then reduced the material to a sequence that explains both progress and setbacks. I designed the page with semantic HTML, responsive CSS, JavaScript filtering, intersection-based reveal effects, and reduced-motion support. The artifact demonstrates research synthesis, source review, information architecture, front-end development, visual hierarchy, and accessibility awareness.</p></article><article class="reflection-card"><h3>Learning and growth</h3><p>This project helped me understand that AI history is not a simple story of continuous improvement. Progress depended on changes in data, computing power, algorithms, funding, and public expectations. Designing for an audience also taught me to remove unnecessary detail without removing meaning. I had to decide what a reader needed to know immediately and what could be placed in contributor and impact notes.</p></article><article class="reflection-card"><h3>Challenges and decisions</h3><p>The main challenge was balancing completeness with usability. Adding every important event would make the page difficult to scan, while including too few events would create an inaccurate story. I addressed this by selecting milestones that represent changes in methods, capability, public awareness, or access. I also used era filters so the full timeline remains detailed without forcing every reader through the same path.</p></article><article class="reflection-card"><h3>Future improvement</h3><p>A future version could add a search field, citations attached to each individual event, optional audio narration, and a comparison view connecting changes in algorithms, datasets, and hardware. I would also test the page with users from technical and nontechnical backgrounds to see which milestones require clearer explanations and whether the filter labels match how users think about AI history.</p></article></div><div class="reflection-summary"><b>Professional takeaway:</b> This artifact represents my ability to combine technical research, code, design, and audience-centered communication into a polished product. It is not only a class timeline; it is a demonstration of how I make complex information understandable and interactive.</div></section>
+<section class="sources" id="sources">
+  <p class="eyebrow">Research trail</p>
+  <h2>Sources and AI Assistance</h2>
+  <div class="source-grid">
+    <article>
+      <h3>Assigned resources</h3>
+      <ol>
+        <li>Putchuon – “Put You On.” (2024, May 30). <em>The entire history of artificial intelligence (Last 100 years)</em> [Video]. YouTube. <a href="https://www.youtube.com/watch?v=mSd9nmPM7Vg" target="_blank" rel="noopener">View source</a></li>
+        <li>IEEE Computer Society. (2025, March 11). <em>The evolution of AI: From foundations to future prospects.</em> <a href="https://www.computer.org/publications/tech-news/research/evolution-of-ai" target="_blank" rel="noopener">View source</a></li>
+        <li>Roser, M. (2022). <em>The brief history of artificial intelligence: The world has changed fast—what might be next?</em> Our World in Data. <a href="https://ourworldindata.org/brief-history-of-ai" target="_blank" rel="noopener">View source</a></li>
+      </ol>
+    </article>
+    <article>
+      <h3>Milestone references</h3>
+      <ol>
+        <li>Dartmouth College. (n.d.). <em>Artificial intelligence coined at Dartmouth.</em> <a href="https://home.dartmouth.edu/about/artificial-intelligence-ai-coined-dartmouth" target="_blank" rel="noopener">View source</a></li>
+        <li>IBM. (n.d.). <em>Deep Blue.</em> <a href="https://www.ibm.com/history/deep-blue" target="_blank" rel="noopener">View source</a></li>
+        <li>Krizhevsky, A., Sutskever, I., &amp; Hinton, G. E. (2012). <em>ImageNet classification with deep convolutional neural networks.</em> <a href="https://proceedings.neurips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf" target="_blank" rel="noopener">View paper</a></li>
+        <li>Vaswani, A., et al. (2017). <em>Attention is all you need.</em> <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">View paper</a></li>
+        <li>Google DeepMind. (n.d.). <em>AlphaGo.</em> <a href="https://deepmind.google/research/alphago/" target="_blank" rel="noopener">View source</a></li>
+      </ol>
+    </article>
+  </div>
+  <aside class="disclosure">
+    <strong>AI assistance disclosure:</strong> I used ChatGPT to help organize the historical milestones, improve short descriptions, and troubleshoot the HTML, CSS, and JavaScript. I reviewed the dates against the sources above, selected the final content, and customized the design and presentation.
+  </aside>
+</section>
+
+<footer>Created by Sai Rohith as a professional portfolio artifact · <a href="index.html">Return to portfolio</a></footer>
+<script>
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.13});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
+ const f=btn.dataset.filter;document.querySelectorAll('.event').forEach(card=>card.classList.toggle('hidden',f!=='all'&&card.dataset.era!==f));
+}));
+const c=document.getElementById('stars'),x=c.getContext('2d');let dots=[];
+function resize(){c.width=innerWidth;c.height=innerHeight;dots=Array.from({length:Math.min(120,Math.floor(innerWidth/10))},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.7+.3,v:Math.random()*.25+.05}))}
+function draw(){x.clearRect(0,0,c.width,c.height);x.fillStyle='#9aefff';dots.forEach(d=>{d.y-=d.v;if(d.y<0)d.y=c.height;x.globalAlpha=.2+d.r/3;x.beginPath();x.arc(d.x,d.y,d.r,0,Math.PI*2);x.fill()});requestAnimationFrame(draw)}resize();draw();addEventListener('resize',resize);
+</script>
+</body></html>
