@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Linnerud wellness multi-output regression artifact with Python code, data, validation metrics, and visual evidence.">
+  <title>Linnerud Wellness Regression | Sai Rohith Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header"><div class="nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark">SR</span><span>Sai Rohith</span></a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-label="Open navigation">Menu</button>
+    <nav class="nav-links" aria-label="Primary navigation"><a href="index.html#about">About</a><a href="index.html#artifacts">Artifacts</a><a href="#evidence">Evidence</a><a href="#reflection">Reflection</a><a href="#references">References</a><a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Resume</a></nav>
+  </div></header>
+
+  <main id="main">
+    <section class="case-hero"><div class="container">
+      <p class="eyebrow">Artifact 4 · Multi-output machine learning</p>
+      <h1>Exercise-to-Wellness <span class="gradient-text">Regression Study</span></h1>
+      <p class="lead">An honest, reproducible analysis of the less-common Linnerud dataset that tests whether three exercise measurements can predict weight, waist, and pulse for 20 adults.</p>
+      <div class="case-meta"><span>Python</span><span>Scikit-learn</span><span>Ridge regression</span><span>LOOCV</span><span>Responsible interpretation</span></div>
+      <div class="actions"><a class="button primary" href="code/linnerud_wellness_analysis.py">Open Python code</a><a class="button secondary" href="data/linnerud_wellness.csv">Download dataset</a><a class="button secondary" href="code/linnerud_results.json">View metrics</a></div>
+    </div></section>
+
+    <section class="section"><div class="container case-layout">
+      <div class="case-main">
+        <article class="panel reveal"><p class="eyebrow">Introduction</p><h2>A small dataset with a useful modeling lesson.</h2><p>The Linnerud dataset contains exercise and physiological measurements for 20 adults. Instead of using a common classroom dataset such as Iris or Titanic, this artifact explores a compact multi-target problem and shows why model limitations must be communicated along with results.</p></article>
+
+        <article class="panel reveal"><p class="eyebrow">Description · Objective</p><h2>Test predictive value without overstating it.</h2><p>The objective was to build one model that estimates three physiological outcomes—weight, waist, and pulse—from chins, sit-ups, and jumps. A second objective was to evaluate generalization honestly on every participant despite the very small sample.</p></article>
+
+        <article class="panel reveal"><p class="eyebrow">Description · Process</p><h2>From inspection to responsible evaluation.</h2><div class="process">
+          <div class="step"><b>1. Inspect</b><span>Loaded the official dataset and verified 20 complete rows with six numeric variables.</span></div>
+          <div class="step"><b>2. Explore</b><span>Calculated correlations to identify relationships and possible collinearity.</span></div>
+          <div class="step"><b>3. Prepare</b><span>Standardized predictors and targets so different measurement scales were treated fairly.</span></div>
+          <div class="step"><b>4. Model</b><span>Applied Ridge regression to reduce instability in a small, correlated dataset.</span></div>
+          <div class="step"><b>5. Validate</b><span>Used leave-one-out cross-validation so each record served once as unseen evidence.</span></div>
+        </div></article>
+
+        <article class="panel reveal"><p class="eyebrow">Description · Tools and technology used</p><h2>A reproducible Python workflow.</h2><p>Python handled the analysis; pandas organized and exported the data; scikit-learn supplied scaling, Ridge regression, leave-one-out validation, MAE, and R²; NumPy supported numerical work; and Matplotlib created the evidence graphics. All code, data, metrics, and images are included in the portfolio package.</p></article>
+
+        <article class="panel reveal" id="evidence"><p class="eyebrow">Outputs and evidence</p><h2>The model is informative, but not deployment-ready.</h2>
+          <div class="metric-grid"><div class="metric"><strong>20</strong><span>complete participant records</span></div><div class="metric"><strong>1.85</strong><span>waist MAE (inches)</span></div><div class="metric"><strong>18.99</strong><span>weight MAE (pounds)</span></div><div class="metric"><strong>6.28</strong><span>pulse MAE (beats/minute)</span></div></div>
+          <p class="notice"><b>Responsible finding:</b> Waist prediction produced a modest positive cross-validated R² of 0.213. Weight and pulse R² values were negative, meaning the model did not generalize better than a mean baseline for those targets. The evidence supports learning and hypothesis generation—not health decisions.</p>
+          <div class="evidence-grid"><article class="evidence-card"><img src="assets/linnerud-correlation.png" alt="Correlation heatmap of Linnerud exercise and physiological measures"><div><b>Exploratory relationships</b><p>The heatmap documents associations before modeling.</p></div></article><article class="evidence-card"><img src="assets/linnerud-predictions.png" alt="Actual versus leave-one-out predictions for weight waist and pulse"><div><b>Held-out predictions</b><p>Each point was predicted while its participant was excluded from training.</p></div></article></div>
+        </article>
+
+        <article class="panel reveal"><p class="eyebrow">Value proposition · Unique value</p><h2>Visible evidence and honest limitations.</h2><p>This artifact is unique because it demonstrates multi-output regression on an uncommon dataset while treating weak performance as a meaningful result. It shows data inspection, scaling, regularization, validation, visualization, reproducibility, and responsible communication in one concise project.</p></article>
+
+        <article class="panel reveal"><p class="eyebrow">Value proposition · Relevance</p><h2>Relevant to both technical and decision-making roles.</h2><p>For AI/ML recruiters and engineering leaders, the project demonstrates that I can build an end-to-end workflow and select validation that fits the data. For instructors and learners, it explains why small samples limit confidence. For health-oriented stakeholders, it models the caution required before turning analysis into action.</p></article>
+
+        <article class="reflection reveal" id="reflection">
+          <p class="eyebrow">Artifact 4 reflection</p>
+          <h2>What I learned from this project</h2>
+          <p>Working with the Linnerud dataset helped me understand that a machine-learning project can still be valuable even when the model does not produce strong results for every target. I originally expected the exercise measurements to predict weight, waist, and pulse with similar accuracy. However, the cross-validation results showed that waist had a modest relationship, while weight and pulse were much harder to predict. This reminded me that I should follow the evidence instead of presenting a model as more successful than it really is.</p>
+          <p>The most important challenge was the dataset size. Because there were only 20 participants, a normal train-and-test split could have produced unstable results. I used leave-one-out cross-validation so that every participant could be tested once while the remaining records were used for training. I also used Ridge regression and standardization to reduce instability caused by the small sample and different measurement scales. Creating the heatmap and prediction plots helped me communicate the results more clearly than metrics alone.</p>
+          <p>This artifact strengthened my understanding of responsible AI and model evaluation. In a future version, I would collect a larger and more diverse dataset, add variables such as age and activity level, compare additional regression models, and evaluate performance across participant groups. Most importantly, I would continue treating the model as an educational analysis rather than a healthcare decision tool until stronger evidence supports practical use.</p>
+        </article>
+
+        <article class="panel reveal" id="references"><p class="eyebrow">References</p><h2>Dataset and technical documentation.</h2><ul class="source-list"><li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.datasets.load_linnerud.html" target="_blank" rel="noopener">Scikit-learn: Linnerud dataset documentation</a></li><li><a href="https://scikit-learn.org/stable/modules/linear_model.html#ridge-regression-and-classification" target="_blank" rel="noopener">Scikit-learn: Ridge regression documentation</a></li><li><a href="https://scikit-learn.org/stable/modules/cross_validation.html#leave-one-out-loo" target="_blank" rel="noopener">Scikit-learn: Leave-One-Out cross-validation</a></li></ul></article>
+      </div>
+
+      <aside class="case-aside"><article class="panel"><h3>Target audience</h3><p>AI/ML recruiters, engineering managers, instructors, and health-data teams who need evidence of reproducible modeling and careful interpretation.</p></article><article class="panel"><h3>Dataset</h3><p>20 observations; predictors: chins, sit-ups, jumps; targets: weight, waist, pulse. No missing values.</p></article><article class="panel"><h3>Project boundary</h3><p>This educational model must not be used for diagnosis, treatment, fitness prescriptions, or individual health decisions.</p></article><article class="panel"><div class="actions"><a class="button secondary small" href="index.html#artifacts">Back to artifacts</a></div></article></aside>
+    </div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-wrap"><span>© <span data-year></span> Sai Rohith.</span><span>Python · Regression · Responsible evaluation</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

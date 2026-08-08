@@ -1,0 +1,26 @@
+{
+  "dataset": "Linnerud exercise and physiological dataset",
+  "rows": 20,
+  "exercise_features": [
+    "Chins",
+    "Situps",
+    "Jumps"
+  ],
+  "physiological_targets": [
+    "Weight",
+    "Waist",
+    "Pulse"
+  ],
+  "validation": "Leave-One-Out Cross-Validation",
+  "model": "Standardized Ridge Regression (alpha=10)",
+  "mae": {
+    "Weight": 18.99,
+    "Waist": 1.85,
+    "Pulse": 6.28
+  },
+  "r2": {
+    "Weight": -0.065,
+    "Waist": 0.213,
+    "Pulse": -0.228
+  }
+}
