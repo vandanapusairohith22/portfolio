@@ -187,6 +187,9 @@ h3 { margin: .2rem 0 .65rem; font-size: 1.35rem; }
 .source-list { margin: .4rem 0 0; padding-left: 1.2rem; color: var(--muted); }
 .source-list li { margin: .45rem 0; }
 .source-list a { color: var(--cyan); }
+.result-table { display: grid; gap: .25rem; margin: 1rem 0; overflow-x: auto; }
+.result-row { min-width: 520px; display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: .6rem; padding: .72rem .8rem; border-bottom: 1px solid var(--line); color: var(--muted); }
+.result-row.result-head { color: var(--text); font-weight: 850; background: rgba(103, 232, 249, .07); border-radius: 10px; }
 details { border: 1px solid var(--line); border-radius: 16px; background: rgba(255, 255, 255, .025); }
 summary { cursor: pointer; padding: .9rem 1rem; font-weight: 850; }
 details > div { padding: 0 1rem 1rem; color: var(--muted); }

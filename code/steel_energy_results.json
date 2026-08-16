@@ -1,0 +1,139 @@
+{
+  "quality": {
+    "rows": 35040,
+    "columns": 15,
+    "missing": 0,
+    "duplicates_removed": 0,
+    "start": "2018-01-01 00:00:00",
+    "end": "2018-12-31 23:45:00"
+  },
+  "eda": {
+    "mean_kwh": 27.386892408675802,
+    "median_kwh": 4.57,
+    "peak_kwh": 157.18,
+    "total_kwh": 959636.7100000001,
+    "mean_co2": 0.011524257990867582,
+    "peak_hour": 9,
+    "peak_hour_mean_kwh": 58.55173287671233,
+    "lowest_day": "Sunday",
+    "lowest_day_mean_kwh": 7.545633012820513
+  },
+  "regression": {
+    "Linear Regression": {
+      "MAE": 6.210371133713598,
+      "RMSE": 7.992529747139385,
+      "R2": 0.9350938235687029
+    },
+    "Gradient Boosting": {
+      "MAE": 1.4644377988659398,
+      "RMSE": 2.2922417583598333,
+      "R2": 0.9946612652592093
+    }
+  },
+  "classification": {
+    "Logistic Regression": {
+      "accuracy": 0.632134703196347,
+      "report": {
+        "Light_Load": {
+          "precision": 0.7234283129805518,
+          "recall": 0.8636609071274298,
+          "f1-score": 0.7873492493231602,
+          "support": 3704.0
+        },
+        "Maximum_Load": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1-score": 0.0,
+          "support": 1416.0
+        },
+        "Medium_Load": {
+          "precision": 0.4760247486465584,
+          "recall": 0.6520127118644068,
+          "f1-score": 0.5502905677246313,
+          "support": 1888.0
+        },
+        "accuracy": 0.632134703196347,
+        "macro avg": {
+          "precision": 0.3998176872090367,
+          "recall": 0.5052245396639455,
+          "f1-score": 0.4458799390159305,
+          "support": 7008.0
+        },
+        "weighted avg": {
+          "precision": 0.5106040520440448,
+          "recall": 0.632134703196347,
+          "f1-score": 0.564396434268991,
+          "support": 7008.0
+        }
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.7180365296803652,
+      "report": {
+        "Light_Load": {
+          "precision": 0.9524886877828054,
+          "recall": 0.9092872570194385,
+          "f1-score": 0.9303867403314917,
+          "support": 3704.0
+        },
+        "Maximum_Load": {
+          "precision": 0.40860215053763443,
+          "recall": 0.4293785310734463,
+          "f1-score": 0.418732782369146,
+          "support": 1416.0
+        },
+        "Medium_Load": {
+          "precision": 0.532258064516129,
+          "recall": 0.559322033898305,
+          "f1-score": 0.5454545454545454,
+          "support": 1888.0
+        },
+        "accuracy": 0.7180365296803652,
+        "macro avg": {
+          "precision": 0.631116300945523,
+          "recall": 0.6326626073303966,
+          "f1-score": 0.6315246893850611,
+          "support": 7008.0
+        },
+        "weighted avg": {
+          "precision": 0.7293809889433867,
+          "recall": 0.7180365296803652,
+          "f1-score": 0.7233014109361783,
+          "support": 7008.0
+        }
+      }
+    }
+  },
+  "clustering": {
+    "silhouette": 0.5582095973388325,
+    "profiles": {
+      "0": {
+        "Usage_kWh": 64.38,
+        "Lagging_Current_Reactive.Power_kVarh": 28.69,
+        "Leading_Current_Reactive_Power_kVarh": 0.52,
+        "Lagging_Current_Power_Factor": 90.92,
+        "Leading_Current_Power_Factor": 99.86,
+        "NSM": 51680.79
+      },
+      "1": {
+        "Usage_kWh": 3.87,
+        "Lagging_Current_Reactive.Power_kVarh": 4.88,
+        "Leading_Current_Reactive_Power_kVarh": 0.08,
+        "Lagging_Current_Power_Factor": 60.55,
+        "Leading_Current_Power_Factor": 99.51,
+        "NSM": 24834.78
+      },
+      "2": {
+        "Usage_kWh": 4.9,
+        "Lagging_Current_Reactive.Power_kVarh": 0.12,
+        "Leading_Current_Reactive_Power_kVarh": 17.12,
+        "Lagging_Current_Power_Factor": 99.74,
+        "Leading_Current_Power_Factor": 27.66,
+        "NSM": 60476.96
+      }
+    }
+  },
+  "anomalies": 351,
+  "best_regression": "Gradient Boosting",
+  "best_classifier": "Random Forest"
+}
